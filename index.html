@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><meta name="description" content="A personal independent animation watchlist.">
+<title>Animation Vault</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--panel2:#1a2d47;--text:#edf5ff;--muted:#a9bbd1;--accent:#62d6e8;--line:#2b405d;--good:#8de0b0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b45 0,#0b1220 55%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:920px;margin:auto;padding:22px 16px 50px}.head{display:flex;gap:14px;align-items:center;margin-bottom:18px}.logo{width:52px;height:52px;display:grid;place-items:center;background:#203b58;border:1px solid #37617b;border-radius:15px;font-size:27px}.head h1{font-size:1.55rem;margin:0}.sub{color:var(--muted);font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat,.panel,.item{background:rgba(20,34,56,.94);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat b{display:block;font-size:1.35rem;color:var(--accent)}.stat span{color:var(--muted);font-size:.8rem}.controls{padding:13px;margin-bottom:14px}.search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d192a;color:var(--text);font-size:1rem}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip,button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#1b304a;color:var(--text);cursor:pointer;font:inherit;font-size:.88rem}.chip.active,button.primary{background:#1e6070;border-color:#3ca8b8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.section-title{margin:22px 2px 10px;font-size:1.08rem}.item{padding:13px;margin-bottom:9px}.top{display:flex;gap:10px;align-items:flex-start}.name{font-weight:700;flex:1}.tag{color:var(--muted);font-size:.78rem}.checks{display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;color:#d9e8f7;font-size:.9rem}.checks label{display:flex;gap:7px;align-items:center}.checks input{width:18px;height:18px;accent-color:#52c8d9}.links{display:flex;gap:13px;margin-top:9px;font-size:.88rem}.a{color:var(--accent);text-decoration:none}.a:hover{text-decoration:underline}.empty{color:var(--muted);padding:18px;text-align:center}.foot{margin-top:25px;color:var(--muted);font-size:.8rem}.hide{display:none!important}@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:1.15rem}.checks{gap:12px}}
+</style></head>
+<body><main>
+<header class="head"><div class="logo">🎬</div><div><h1>Animation Vault</h1><div class="sub">Your independent animation discovery library</div></div></header>
+<div class="stats"><div class="stat"><b id="subCount">0</b><span>Subscribed</span></div><div class="stat"><b id="watchCount">0</b><span>Watched / explored</span></div><div class="stat"><b id="totalCount">0</b><span>In the vault</span></div></div>
+<section class="panel controls"><input class="search" id="search" placeholder="Search shows or creators…" autocomplete="off"><div class="filters" id="filters"></div><div class="actions"><button class="primary" id="export">Export my progress</button><button id="importBtn">Import progress</button><input id="fileInput" type="file" accept="application/json" class="hide"></div><div class="sub">Your progress saves in this browser. Export a backup to move it to another device.</div></section>
+<div id="list"></div>
+<p class="foot">Tip: use your browser menu → Add to Home screen. This first version stores progress locally on each device; it does not automatically sync between phone and computer.</p>
+</main>
+<script>
+const entries=[
+['Final Space','Olan Rogers','Sci-fi / adventure','https://www.youtube.com/results?search_query=Final+Space+Olan+Rogers'],
+['Space King','Flashgitz','Sci-fi / dark comedy','https://www.youtube.com/results?search_query=Flashgitz+Space+King'],
+['Bridge Kids','Flashgitz','Comedy','https://www.youtube.com/results?search_query=Flashgitz+Bridge+Kids'],
+['Take My Muffin','Toonbox','Sci-fi / comedy','https://www.youtube.com/results?search_query=Take+My+Muffin+official'],
+['Dungeon Soup','Reference show','Fantasy / comedy','https://www.youtube.com/results?search_query=Dungeon+Soup+animation'],
+['Monkey Wrench','Zeurel','Sci-fi / action comedy','https://www.youtube.com/results?search_query=Zeurel+Monkey+Wrench'],
+['Murder Drones','GLITCH','Sci-fi / horror comedy','https://www.youtube.com/@GLITCH'],
+['The Amazing Digital Circus','GLITCH','Surreal / dark comedy','https://www.youtube.com/@GLITCH'],
+['Metal Family','Metal Family','Comedy / family','https://www.youtube.com/results?search_query=Metal+Family+official'],
+['Super Science Friends','Tinman Creative Studios','Comedy / adventure','https://www.youtube.com/results?search_query=Super+Science+Friends'],
+['Bigtop Burger','Worthikids','Surreal / comedy','https://www.youtube.com/@Worthikids'],
+['Helluva Boss','SpindleHorse','Fantasy / adult comedy','https://www.youtube.com/results?search_query=SpindleHorse+Toons+Helluva+Boss'],
+['Gwain Saga','Gwain Saga','Fantasy / adventure','https://www.youtube.com/results?search_query=Gwain+Saga'],
+['Epithet Erased','Brendan Blaber','Fantasy / comedy','https://www.youtube.com/results?search_query=Epithet+Erased'],
+['Sunset Paradise','GLITCH','Action / comedy','https://www.youtube.com/@GLITCH'],
+['Interface','Umami','Surreal / sci-fi horror','https://www.youtube.com/results?search_query=Umami+Interface+animated+series'],
+['ENA','Joel G','Surreal / comedy','https://www.youtube.com/@JoelG'],
+['Monster Lab','MeatCanyon','Dark comedy','https://www.youtube.com/results?search_query=MeatCanyon+Monster+Lab'],
+['The Big Lez Show','The Big Lez Show','Comedy / surreal','https://www.youtube.com/@TheBigLezShow'],
+['Llamas with Hats','FilmCow','Dark comedy','https://www.youtube.com/results?search_query=FilmCow+Llamas+with+Hats'],
+['Nigel and Marmalade','Nigel and Marmalade','Dark / absurd comedy','https://www.youtube.com/results?search_query=Nigel+and+Marmalade+animation'],
+['Cyanide & Happiness','Explosm','Dark comedy','https://www.youtube.com/@ExplosmEntertainment'],
+['Salad Fingers','David Firth','Surreal / horror comedy','https://www.youtube.com/@davidfirth'],
+['Dudes of Hazmat','Drue Langlois','Comedy / music','https://www.youtube.com/results?search_query=Drue+Langlois+Dudes+of+Hazmat'],
+['Cartoon-Box','Frame Order','Dark comedy','https://www.youtube.com/results?search_query=Frame+Order+Cartoon+Box'],
+['Cyriak animations','Cyriak','Experimental / surreal','https://www.youtube.com/@cyriak'],
+['Jonni Phillips animations','Jonni Phillips','Experimental / surreal','https://www.youtube.com/results?search_query=Jonni+Phillips+animation'],
+['Spare Flesh','Spare Flesh','Stop-motion / dark comedy','https://www.youtube.com/results?search_query=Spare+Flesh+animation'],
+['Ethereal Snake','Ethereal Snake','Dark / experimental','https://www.youtube.com/results?search_query=Ethereal+Snake+animation'],
+['Vewn animations','Vewn','Surreal / dark comedy','https://www.youtube.com/results?search_query=Vewn+animation'],
+['OneyNG animations','OneyNG','Absurd comedy','https://www.youtube.com/results?search_query=OneyNG'],
+['Sr Pelo animations','Sr Pelo','Absurd comedy','https://www.youtube.com/results?search_query=Sr+Pelo'],
+];
+const cats=['All','Sci-fi','Fantasy','Dark comedy','Comedy','Surreal','Experimental','Horror','Adventure'];
+let state={};try{state=JSON.parse(localStorage.getItem('animationVault')||'{}')}catch(e){state={}};let filter='All';
+const key=e=>e[0]+'|'+e[1];const save=()=>localStorage.setItem('animationVault',JSON.stringify(state));
+function render(){document.getElementById('subCount').textContent=entries.filter(e=>state[key(e)]?.sub).length;document.getElementById('watchCount').textContent=entries.filter(e=>state[key(e)]?.watched).length;document.getElementById('totalCount').textContent=entries.length;
+const fs=document.getElementById('filters');fs.innerHTML='';cats.forEach(c=>{let b=document.createElement('button');b.className='chip'+(filter===c?' active':'');b.textContent=c;b.onclick=()=>{filter=c;render()};fs.append(b)});
+let q=document.getElementById('search').value.toLowerCase();let shown=entries.filter(e=>(filter==='All'||e[2].toLowerCase().includes(filter.toLowerCase()))&&e.join(' ').toLowerCase().includes(q));let root=document.getElementById('list');root.innerHTML='';if(!shown.length){root.innerHTML='<div class="empty">No matches. Try another search or category.</div>';return}
+shown.forEach(e=>{let k=key(e),s=state[k]||{};let d=document.createElement('article');d.className='item';let top=document.createElement('div');top.className='top';let n=document.createElement('div');n.className='name';n.textContent=e[0];let tag=document.createElement('div');tag.className='tag';tag.textContent=e[2]+' · '+e[1];top.append(n);d.append(top,tag);let checks=document.createElement('div');checks.className='checks';[['sub','Subscribed'],['watched','Watched / explored']].forEach(([prop,label])=>{let l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=!!s[prop];i.onchange=()=>{state[k]={...(state[k]||{}),[prop]:i.checked};save();render()};l.append(i,document.createTextNode(label));checks.append(l)});let links=document.createElement('div');links.className='links';let a=document.createElement('a');a.className='a';a.href=e[3];a.target='_blank';a.rel='noopener';a.textContent='Find on YouTube ↗';links.append(a);d.append(checks,links);root.append(d)});
+}
+document.getElementById('search').addEventListener('input',render);document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,progress:state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='animation-vault-progress.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('fileInput').click();document.getElementById('fileInput').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());state=data.progress||data;save();render();alert('Progress imported.')}catch(e){alert('That file could not be read.')}ev.target.value=''};
+render();
+</script></body></html>
